@@ -1,1 +1,39 @@
 
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from chronos.core import inspect_file, scan_path
+
+
+class ChronosTests(unittest.TestCase):
+
+    def test_inspect_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file_path = Path(folder) / "sample.txt"
+            file_path.write_text("Chronos test", encoding="utf-8")
+
+            result = inspect_file(file_path)
+
+            self.assertEqual(result["file_name"], "sample.txt")
+            self.assertEqual(result["file_size_bytes"], 12)
+            self.assertIn("modified", result)
+            self.assertIn("accessed", result)
+
+    def test_scan_directory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "one.txt").write_text("One")
+            Path(folder, "two.txt").write_text("Two")
+
+            results = scan_path(folder)
+
+            self.assertEqual(len(results), 2)
+
+    def test_missing_path(self):
+        with self.assertRaises(FileNotFoundError):
+            scan_path("nonexistent_chronos_file_12345")
+
+
+if __name__ == "__main__":
+    unittest.main()
