@@ -81,3 +81,23 @@ depend on the operating system and filesystem.
 ## License
 
 GNU General Public License v3.0
+
+
+# Chronos Core
+
+This directory contains the main Chronos Python package.
+
+## Modules
+
+| File | Purpose |
+|---|---|
+| `core.py` | File metadata inspection |
+| `cli.py` | Command-line interface |
+| `utils.py` | Utility functions |
+| `chronos.py` | Application entry point |
+| `__main__.py` | Python module execution |
+| `__init__.py` | Package initialization |
+
+Chronos provides read-only file metadata inspection
+and CSV audit report generation.
+
